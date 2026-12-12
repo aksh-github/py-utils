@@ -66,7 +66,7 @@ def get_stock_performance(stockObj, period=def_time):
     
     if data.empty:
         logging.info(f"No data found for {ticker}")
-        return f"**{ticker}: NA**"
+        return f"**{ticker}: NA**", 0.0
                 
     current_price = data['Close'].iloc[-1]  # today's price
     yest_price = data['Close'].iloc[-2] if len(data) >= 2 else None     # yest's price
@@ -138,7 +138,7 @@ def get_stock_performance(stockObj, period=def_time):
  1 Mon: {one_month_perc_change:.2f}% 
  3 Mon: {three_month_perc_change:.2f}% 
  6 Mon: {six_month_perc_change:.2f}% 
- Since {period}: {lastXdayPrice_text} to {current_price:.2f} {recent_chng:.2f} ({recent_perc_chng:.2f}%)"""
+ Since {period}: {lastXdayPrice_text} to {current_price:.2f} {recent_chng:.2f} ({recent_perc_chng:.2f}%)""", change
 
 def check_stock_performance(stockObj, period=def_time):
     ticker = stockObj["stock"]
@@ -185,7 +185,11 @@ def process(period, msg):
 
     # usual everyday update
     else:
+        total_pnl = 0.0
         for stock in stocks:
-            result = result + get_stock_performance(stock, period=period) + "\n\r" + "\n\r"
+            stock_msg, pnl = get_stock_performance(stock, period=period)
+            total_pnl += pnl
+            result = result + stock_msg + "\n\r" + "\n\r"
+        result = result + f"**Total PnL: {total_pnl:.2f}**"
 
     return result
