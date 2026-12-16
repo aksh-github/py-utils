@@ -90,7 +90,10 @@ def send_update(msg):
 
     timeperiod = '1y'    
     message = process(timeperiod, msg)
+    
+    # ONLY for local test (for skipping telegram msg)
     # print(message)
+    # message=""  
 
 
     # if not blank

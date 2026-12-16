@@ -29,9 +29,12 @@ def read_stocks():
     for line in content.splitlines():
         line = line.strip()
         if line == '':
-            continue
+            continue        
+        
         # Split by comma
+        
         data = line.split(',')
+
         stocks.append({
             'stock': data[0],
             'buy_price': float(data[1]) if len(data) > 1 else 0.0,
@@ -190,6 +193,6 @@ def process(period, msg):
             stock_msg, pnl = get_stock_performance(stock, period=period)
             total_pnl += pnl
             result = result + stock_msg + "\n\r" + "\n\r"
-        result = result + f"**Total PnL: {total_pnl:.2f}**"
+        result = f"**Total PnL: {total_pnl:.2f}**" + "\n\r" + "\n\r" + result 
 
     return result
