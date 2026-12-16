@@ -1,9 +1,15 @@
 # PyPDF2
 
+# ONLY for run-scheduler.py (not reqd for inside docker)
+# this one is used for connecting to remote server and do all docker related stuff on remote server
+#fabric
+
 # # for video processing
 # opencv-python
 # moviepy
 
+
+# reqd for inside docker
 # For telegram
 yfinance
 telethon
